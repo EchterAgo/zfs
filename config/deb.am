@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: CDDL-1.0
 PHONY += deb-kmod deb-dkms deb-utils deb deb-local native-deb-local \
-	native-deb-utils native-deb-kmod native-deb
+	native-deb-utils native-deb-kmod native-deb debian
 
 native-deb-local:
 	@(if test "${HAVE_DPKGBUILD}" = "no"; then \
@@ -91,7 +91,7 @@ deb-utils: deb-local rpm-utils-initramfs
 deb: deb-kmod deb-dkms deb-utils
 
 debian:
-	cp -r contrib/debian debian; chmod +x debian/rules;
+	rm -rf debian; cp -r contrib/debian debian; chmod +x debian/rules;
 
 native-deb-utils: native-deb-local debian
 	while [ -f debian/deb-build.lock ]; do sleep 1; done && \
